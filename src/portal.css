@@ -1,0 +1,345 @@
+[hidden],
+.print,
+.bottom,
+.shade {
+  display: none;
+}
+.portal {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  background: var(--bg);
+  min-height: 100vh;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.portal aside {
+  background: white;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  overflow: auto;
+  padding: 14px;
+  border-right: 1px solid var(--line);
+  z-index: 10;
+}
+.portal aside .row {
+  padding: 10px 12px 26px;
+}
+.portal aside > a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 46px;
+  color: #425550;
+  font-weight: 600;
+}
+.portal aside > a:hover,
+.portal .current {
+  background: var(--mint);
+  color: var(--green) !important;
+}
+.portal aside .current {
+  font-weight: 800;
+}
+.portal .top {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+}
+.portal .top a {
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  line-height: 44px;
+}
+.workspace {
+  padding: 32px;
+  margin: auto;
+  max-width: 1360px;
+}
+.workspace h1 {
+  font-size: 30px;
+  margin: 0;
+}
+.welcome {
+  background: var(--dark);
+  padding: 28px;
+  border-radius: 16px;
+}
+.welcome h2 {
+  font-size: 24px;
+  color: white;
+}
+.welcome p {
+  color: var(--mint);
+  margin: 8px 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.metrics a {
+  padding: 20px;
+}
+.metrics a:hover {
+  border-color: var(--second);
+}
+.metrics strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 10px;
+}
+.metrics svg {
+  margin-right: 8px;
+  color: var(--second);
+}
+.portal .box {
+  padding: 22px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  font-size: 14px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  max-width: 290px;
+}
+th {
+  color: #45584d;
+  background: var(--bg);
+}
+td .link {
+  background: none;
+  padding: 4px;
+}
+td .link:hover {
+  color: var(--second);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.badge svg {
+  max-width: 16px;
+}
+.ok {
+  color: #14532d;
+  background: var(--mint);
+}
+.bad {
+  color: #b91c1c;
+  background: #fff0f0;
+}
+.empty {
+  text-align: center;
+  background: var(--bg);
+  padding: 28px;
+}
+.portal dl,
+.print dl {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 10px;
+}
+.portal dd,
+.print dd {
+  margin: 0;
+  font-weight: 700;
+}
+.steps {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.steps li {
+  padding: 10px;
+  border-top: 4px solid var(--line);
+  flex: auto;
+}
+.steps .on {
+  border-color: var(--second);
+  color: var(--green);
+  font-weight: 700;
+}
+.portal .row {
+  flex-wrap: wrap;
+}
+@media (min-width: 951px) {
+  .mini {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .mini aside > a span,
+  .mini .logo {
+    display: none;
+  }
+  .mini aside button {
+    font-size: 0;
+  }
+  .mini aside > a {
+    justify-content: center;
+  }
+}
+@media (max-width: 950px) {
+  .portal {
+    display: block;
+  }
+  .portal aside {
+    display: none;
+  }
+  .drawer aside {
+    display: block;
+    position: fixed;
+    left: 0;
+    width: min(290px, 92%);
+  }
+  .drawer .shade {
+    position: fixed;
+    display: block;
+    inset: 0;
+    background: #112a2288;
+    z-index: 8;
+    border-radius: 0;
+  }
+  .portal aside .toggle {
+    display: flex;
+  }
+  .workspace {
+    padding: 20px;
+  }
+  .portal .top {
+    padding: 8px 14px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    background: white;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .bottom a {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+  }
+  .pilgrim {
+    padding-bottom: 85px;
+  }
+}
+@media screen and (max-width: 680px) {
+  .workspace {
+    padding: 14px;
+  }
+  .workspace h1 {
+    font-size: 23px;
+  }
+  .portal .box,
+  .welcome {
+    padding: 16px;
+  }
+  .portal .top {
+    font-size: 12px;
+  }
+  .portal .top a {
+    max-width: 72px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .metrics .box {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .metrics strong {
+    font-size: 17px;
+  }
+  .portal table,
+  .portal tbody,
+  .portal tr {
+    display: block;
+  }
+  .portal thead {
+    display: none;
+  }
+  .portal tr {
+    border-top: 2px solid var(--line);
+    padding: 12px 0;
+  }
+  .portal td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    text-align: right;
+    max-width: 100%;
+    padding: 6px 0;
+  }
+  .portal td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+  }
+  .steps {
+    display: grid;
+  }
+  .steps li {
+    border: none;
+    border-left: 4px solid var(--line);
+    padding: 4px 10px;
+  }
+  .portal .filters label {
+    min-width: 100%;
+  }
+}
+@page {
+  size: A4;
+  margin: 16mm;
+}
+@media print {
+  .portal,
+  dialog,
+  dialog::backdrop {
+    display: none !important;
+  }
+  body {
+    overflow: visible !important;
+  }
+  .print {
+    display: block;
+  }
+  .print .scroll {
+    overflow: visible;
+  }
+  .print td,
+  .print th {
+    font-size: 10pt;
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
+  .print tr {
+    break-inside: avoid;
+  }
+}
