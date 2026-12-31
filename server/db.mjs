@@ -1,3 +1,4 @@
+import { X509Certificate } from "node:crypto";
 
 import {
   readFileSync,
@@ -67,25 +68,29 @@ function getSSL(uri) {
 
   // Supabase recommends its project root CA for certificate verification.
   // The project CA is added to Node's trusted roots; verification stays ON.
-  const configuredPath = process.env.SUPABASE_CA_FILE ||
-    path.join("supabase", "prod-supabase.crt");
-  const certPath = path.resolve(process.cwd(), configuredPath);
-
-  if (!existsSync(certPath)) {
-    throw Object.assign(
-      new Error(
-        "Sertifikat root CA Supabase belum ditemukan. Unduh dari Dashboard > Database Settings > SSL Configuration, lalu simpan sebagai " + configuredPath
-      ),
-      { code: "AFA_CA_MISSING" }
-    );
+  const encoded = process.env.SUPABASE_CA_BASE64?.trim();
+  let certificate;
+  if (encoded) {
+    certificate = Buffer.from(encoded, "base64").toString("utf8").trim();
+  } else {
+    const configuredPath = process.env.SUPABASE_CA_FILE?.trim() ||
+      path.join("supabase", "prod-supabase.crt");
+    const certPath = path.resolve(process.cwd(), configuredPath);
+    if (!existsSync(certPath)) {
+      throw Object.assign(new Error("CA Supabase belum tersedia."), {
+        code: "AFA_CA_MISSING"
+      });
+    }
+    certificate = readFileSync(certPath, "utf8").trim();
   }
-
-  const certificate = readFileSync(certPath, "utf8");
-  if (!certificate.includes("-----BEGIN CERTIFICATE-----")) {
-    throw Object.assign(
-      new Error("Sertifikat CA harus berformat PEM. Unduh ulang sertifikat resmi Supabase."),
-      { code: "AFA_CA_INVALID" }
-    );
+  try {
+    if (!certificate.startsWith("-----BEGIN CERTIFICATE-----") ||
+        !certificate.endsWith("-----END CERTIFICATE-----") ||
+        !new X509Certificate(certificate).ca) throw Error();
+  } catch {
+    throw Object.assign(new Error("Sertifikat CA Supabase tidak valid."), {
+      code: "AFA_CA_INVALID"
+    });
   }
 
   // getCACertificates('default') includes bundled roots and, when
